@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest",
     "compile": "tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "seed": "tsx src/seedTestData.ts"
   },
   "keywords": [],
   "author": "",
