@@ -2,7 +2,7 @@ Using AI Tools During Your Interview
 
 We allow and encourage the use of AI tools during this interview — much like you would at work. The goal is to understand how you think, make decisions, and collaborate with AI, not to test whether you can out-code an LLM.
 
-We can provide you an Anthropic API key to use during the interview. This can be used for Claude Code, Cursor, and others.
+We can provide you an Anthropic API key to use during the interview if you don't want to use your own. This can be used for Claude Code, Cursor, and other tools.
 
 What We’re Looking For
 
