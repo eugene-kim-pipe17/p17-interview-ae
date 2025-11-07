@@ -22,8 +22,22 @@ export const OrderItemSchema = z.object({
 });
 
 export const PaymentInfoSchema = z.object({
-  method: z.enum(['credit_card', 'debit_card', 'paypal', 'stripe', 'apple_pay', 'google_pay']),
-  status: z.enum(['pending', 'authorized', 'captured', 'failed', 'refunded', 'partially_refunded']),
+  method: z.enum([
+    'credit_card',
+    'debit_card',
+    'paypal',
+    'stripe',
+    'apple_pay',
+    'google_pay',
+  ]),
+  status: z.enum([
+    'pending',
+    'authorized',
+    'captured',
+    'failed',
+    'refunded',
+    'partially_refunded',
+  ]),
   amount: z.number().positive(),
 });
 
@@ -54,39 +68,42 @@ export enum AutoEngUpdateStatus {
   FAILED = 'failed',
 }
 
-export const OrderSchema = z.object({
-  id: z.uuid(),
-  automationEngineUpdateStatus: z.enum(AutoEngUpdateStatus),
-  status: z.enum([
-    'pending',
-    'confirmed',
-    'processing',
-    'shipped',
-    'delivered',
-    'cancelled',
-    'refunded',
-  ]),
-  customer: CustomerInfoSchema,
-  items: z.array(OrderItemSchema).min(1),
-  billingAddress: AddressSchema,
-  shippingAddress: AddressSchema,
-  payment: PaymentInfoSchema,
-  shipping: ShippingInfoSchema,
-  subtotal: z.number().positive(),
-  total: z.number().positive(),
-  currency: z.string().length(3).default('USD'),
-  createdAt: z.iso.datetime(),
-  updatedAt: z.iso.datetime(),
-}).refine(
-  (data) => {
-    // Validate that total equals subtotal + shipping cost
-    const calculatedTotal = data.subtotal + data.shipping.shippingCost;
-    return Math.abs(data.total - calculatedTotal) < 0.01; // Allow for floating point precision
-  },
-  {
-    message: 'Order total does not match calculated amount (subtotal + shipping)',
-  }
-);
+export const OrderSchema = z
+  .object({
+    id: z.uuid(),
+    automationEngineUpdateStatus: z.enum(AutoEngUpdateStatus),
+    status: z.enum([
+      'pending',
+      'confirmed',
+      'processing',
+      'shipped',
+      'delivered',
+      'cancelled',
+      'refunded',
+    ]),
+    customer: CustomerInfoSchema,
+    items: z.array(OrderItemSchema).min(1),
+    billingAddress: AddressSchema,
+    shippingAddress: AddressSchema,
+    payment: PaymentInfoSchema,
+    shipping: ShippingInfoSchema,
+    subtotal: z.number().positive(),
+    total: z.number().positive(),
+    currency: z.string().length(3).default('USD'),
+    createdAt: z.iso.datetime(),
+    updatedAt: z.iso.datetime(),
+  })
+  .refine(
+    (data) => {
+      // Validate that total equals subtotal + shipping cost
+      const calculatedTotal = data.subtotal + data.shipping.shippingCost;
+      return Math.abs(data.total - calculatedTotal) < 0.01; // Allow for floating point precision
+    },
+    {
+      message:
+        'Order total does not match calculated amount (subtotal + shipping)',
+    }
+  );
 
 export type Address = z.infer<typeof AddressSchema>;
 export type OrderItem = z.infer<typeof OrderItemSchema>;

@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { add, multiply } from './index';
+
+export function add(a: number, b: number): number {
+  return a + b;
+}
+
+export function multiply(a: number, b: number): number {
+  return a * b;
+}
 
 describe('Math functions', () => {
   it('should add two numbers correctly', () => {

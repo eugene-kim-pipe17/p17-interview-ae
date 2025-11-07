@@ -1,3 +1,5 @@
+import z from 'zod';
 
+export const AutomationRuleSchema = z.object({});
 
-export {}
+export type AutomationRule = z.infer<typeof AutomationRuleSchema>;

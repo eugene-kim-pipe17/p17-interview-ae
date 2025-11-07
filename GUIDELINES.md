@@ -26,19 +26,19 @@ We care about code that’s clear, maintainable, and safe. Using AI doesn’t ex
 
 What “Good” AI Usage Looks Like
 
-* Outlines an approach before prompting
-* Uses AI for scaffolding, boilerplate, or quick reference — not whole solutions
-* Iterates and critiques the output (“this naming feels off,” “I’d handle errors differently”)
-* Adds their own finishing touches: refactors, tests, documentation
-* Explains how they verified correctness or performance
+- Outlines an approach before prompting
+- Uses AI for scaffolding, boilerplate, or quick reference — not whole solutions
+- Iterates and critiques the output (“this naming feels off,” “I’d handle errors differently”)
+- Adds their own finishing touches: refactors, tests, documentation
+- Explains how they verified correctness or performance
 
 What to Avoid
 
-* Pasting code you don’t understand
-* Treating the AI’s first answer as final
-* Spending all your time prompting instead of reasoning
-* Ignoring edge cases or tests because “the AI said it works”
+- Pasting code you don’t understand
+- Treating the AI’s first answer as final
+- Spending all your time prompting instead of reasoning
+- Ignoring edge cases or tests because “the AI said it works”
 
 In Short
 
-Think aloud. Use AI the way a strong engineer would: to accelerate execution. Understanding should never be outsourced. We’re evaluating *your* judgment, communication, and engineering instincts—not just the code that ends up in the editor.
+Think aloud. Use AI the way a strong engineer would: to accelerate execution. Understanding should never be outsourced. We’re evaluating _your_ judgment, communication, and engineering instincts—not just the code that ends up in the editor.
